@@ -2,7 +2,7 @@
 syntax = "proto3";
 package shared;
 
-import "google_protobuf.proto";
+import "protos/jito/google_protobuf.proto";
 
 message Header {
   optional google_protobuf.Timestamp ts = 1;

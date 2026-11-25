@@ -2,13 +2,13 @@
 syntax = "proto3";
 package auth;
 
-import "google_protobuf.proto";
+import "protos/jito/google_protobuf.proto";
 
 enum Role {
-  RELAYER = 0;
-  SEARCHER = 1;
-  VALIDATOR = 2;
-  SHREDSTREAM_SUBSCRIBER = 3;
+  ROLE_RELAYER = 0;
+  ROLE_SEARCHER = 1;
+  ROLE_VALIDATOR = 2;
+  ROLE_SHREDSTREAM_SUBSCRIBER = 3;
 }
 
 message GenerateAuthChallengeRequest {
@@ -45,7 +45,7 @@ message Token {
 }
 
 service AuthService {
-  rpc GenerateAuthChallenge(GenerateAuthChallengeRequest) returns (GenerateAuthChallengeResponse);
-  rpc GenerateAuthTokens(GenerateAuthTokensRequest) returns (GenerateAuthTokensResponse);
-  rpc RefreshAccessToken(RefreshAccessTokenRequest) returns (RefreshAccessTokenResponse);
+  rpc GenerateAuthChallenge(.auth.GenerateAuthChallengeRequest) returns (.auth.GenerateAuthChallengeResponse);
+  rpc GenerateAuthTokens(.auth.GenerateAuthTokensRequest) returns (.auth.GenerateAuthTokensResponse);
+  rpc RefreshAccessToken(.auth.RefreshAccessTokenRequest) returns (.auth.RefreshAccessTokenResponse);
 }

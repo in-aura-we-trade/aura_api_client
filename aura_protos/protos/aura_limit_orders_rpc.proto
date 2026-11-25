@@ -2,8 +2,8 @@
 syntax = "proto3";
 package aura_limit_orders_rpc;
 
-import "solana.proto";
-import "types.proto";
+import "protos/common/types.proto";
+import "protos/solana.proto";
 
 service AuraLimitOrdersRpc {
   rpc GetTokenLimitOrders(solana.Address) returns (types.TokenLimitOrders);

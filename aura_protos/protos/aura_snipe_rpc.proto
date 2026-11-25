@@ -2,7 +2,7 @@
 syntax = "proto3";
 package aura_snipe_rpc;
 
-import "types.proto";
+import "protos/common/types.proto";
 
 service AuraSnipeRpc {
   rpc SnipeNewCfgDef(types.CreateDefCfg) returns (types.SnipeTask);

@@ -2,8 +2,8 @@
 syntax = "proto3";
 package aura_rpc;
 
-import "solana.proto";
-import "types.proto";
+import "protos/common/types.proto";
+import "protos/solana.proto";
 
 service AuraRpc {
   rpc SellAll(types.SellAllRequest) returns (types.SellAllResult);

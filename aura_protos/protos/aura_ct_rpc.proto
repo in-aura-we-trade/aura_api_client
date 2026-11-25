@@ -2,7 +2,7 @@
 syntax = "proto3";
 package aura_ct_rpc;
 
-import "types.proto";
+import "protos/common/types.proto";
 
 service AuraCtRpc {
   rpc CtGetBuyBlacklist(types.CtTaskId) returns (types.Pubkeys);

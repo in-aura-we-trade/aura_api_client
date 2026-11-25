@@ -2,7 +2,7 @@
 syntax = "proto3";
 package searcher;
 
-import "bundle.proto";
+import "protos/jito/bundle.proto";
 
 message SendBundleRequest {
   optional bundle.Bundle bundle = 1;
@@ -13,5 +13,5 @@ message SendBundleResponse {
 }
 
 service SearcherService {
-  rpc SendBundle(SendBundleRequest) returns (SendBundleResponse);
+  rpc SendBundle(.searcher.SendBundleRequest) returns (.searcher.SendBundleResponse);
 }

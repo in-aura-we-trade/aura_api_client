@@ -2,8 +2,8 @@
 syntax = "proto3";
 package bundle;
 
-import "packet.proto";
-import "shared.proto";
+import "protos/jito/packet.proto";
+import "protos/jito/shared.proto";
 
 message Bundle {
   optional shared.Header header = 2;

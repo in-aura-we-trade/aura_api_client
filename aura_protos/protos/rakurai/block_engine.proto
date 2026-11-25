@@ -2,9 +2,9 @@
 syntax = "proto3";
 package block_engine;
 
-import "bundle.proto";
-import "packet.proto";
-import "shared.proto";
+import "protos/jito/bundle.proto";
+import "protos/jito/packet.proto";
+import "protos/jito/shared.proto";
 
 message BlockBuilderFeeInfoRequest {}
 
@@ -39,8 +39,8 @@ message SubscribePacketsResponse {
 }
 
 service BlockEngineValidator {
-  rpc SubscribePackets(SubscribePacketsRequest) returns (stream SubscribePacketsResponse);
-  rpc SubscribeBundles(SubscribeBundlesRequest) returns (stream SubscribeBundlesResponse);
-  rpc GetBlockBuilderFeeInfo(BlockBuilderFeeInfoRequest) returns (BlockBuilderFeeInfoResponse);
-  rpc GetBlockEngineEndpoints(GetBlockEngineEndpointRequest) returns (GetBlockEngineEndpointResponse);
+  rpc SubscribePackets(.block_engine.SubscribePacketsRequest) returns (stream .block_engine.SubscribePacketsResponse);
+  rpc SubscribeBundles(.block_engine.SubscribeBundlesRequest) returns (stream .block_engine.SubscribeBundlesResponse);
+  rpc GetBlockBuilderFeeInfo(.block_engine.BlockBuilderFeeInfoRequest) returns (.block_engine.BlockBuilderFeeInfoResponse);
+  rpc GetBlockEngineEndpoints(.block_engine.GetBlockEngineEndpointRequest) returns (.block_engine.GetBlockEngineEndpointResponse);
 }

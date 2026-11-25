@@ -455,6 +455,8 @@ pub mod types {
         pub min_sell_amount_quote: ::core::option::Option<QuoteKind>,
         #[serde(default)]
         pub max_sell_amount_quote: ::core::option::Option<QuoteKind>,
+        #[serde(default)]
+        pub max_leader_rtt_ms: ::core::option::Option<u32>,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -767,6 +769,9 @@ pub mod types {
         SellAmountFilterMode(
             CopyTradeSellAmountFilterMode,
         ),
+        MaxLeaderRttMs {
+            maximum: ::core::option::Option<u32>,
+        },
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -803,6 +808,7 @@ pub mod types {
     pub struct CuTokenProgram {
         #[proto(tag = 3)]
         pub token_2022: bool,
+        #[proto(tag = 1)]
         pub tax: ::core::option::Option<bool>,
     }
 
@@ -1323,6 +1329,8 @@ pub mod types {
         pub max_tax: ::core::option::Option<UD128>,
         #[serde(default)]
         pub fee_mode: FeeMode,
+        #[serde(default)]
+        pub max_leader_rtt_ms: ::core::option::Option<u32>,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -1532,6 +1540,8 @@ pub mod types {
         pub buy_fee_mode: FeeMode,
         #[serde(default)]
         pub sell_fee_mode: FeeMode,
+        #[serde(default)]
+        pub max_leader_rtt_ms: ::core::option::Option<u32>,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -1829,6 +1839,9 @@ pub mod types {
         SellFeeMode(
             FeeMode,
         ),
+        MaxLeaderRttMs {
+            maximum: ::core::option::Option<u32>,
+        },
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]

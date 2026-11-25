@@ -2,7 +2,12 @@
 syntax = "proto3";
 package aura_sender_types;
 
-import "solana.proto";
+import "protos/solana.proto";
+
+message AddressLookupTableAccountArchive {
+  solana.Address key = 1;
+  repeated solana.Address addresses = 2;
+}
 
 message ArhivedSigners {
   bytes signers = 1;
@@ -69,7 +74,7 @@ message ArchivedTxnKindLegacy {}
 message ArchivedTxnKind {
   oneof value {
     ArchivedTxnKindLegacy legacy = 1;
-    ArchivedAddressLookupTableAccount versioned = 2;
+    AddressLookupTableAccountArchive versioned = 2;
   }
 }
 

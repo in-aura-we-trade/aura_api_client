@@ -2,9 +2,9 @@
 syntax = "proto3";
 package aura_utils_rpc;
 
-import "decisol.proto";
-import "solana.proto";
-import "types.proto";
+import "protos/common/types.proto";
+import "protos/decisol.proto";
+import "protos/solana.proto";
 
 service AuraUtilsRpc {
   rpc GetVersion(types.GetVersionReq) returns (types.GetVersionResp);

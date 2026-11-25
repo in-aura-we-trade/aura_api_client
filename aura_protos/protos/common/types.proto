@@ -2,220 +2,216 @@
 syntax = "proto3";
 package types;
 
-import "chrono.proto";
-import "decisol.proto";
-import "fastnum.proto";
-import "solana.proto";
-
-message HashSetAddress {
-  repeated solana.Address value = 1;
-}
+import "protos/chrono.proto";
+import "protos/decisol.proto";
+import "protos/fastnum.proto";
+import "protos/solana.proto";
 
 enum Action {
-  INSERT = 0;
-  DELETE = 1;
-  CLEAR = 2;
+  ACTION_INSERT = 0;
+  ACTION_DELETE = 1;
+  ACTION_CLEAR = 2;
 }
 
 enum AutoUnwrapWsol {
-  PARTIAL = 0;
-  NONE = 1;
-  ALL = 2;
+  AUTO_UNWRAP_WSOL_PARTIAL = 0;
+  AUTO_UNWRAP_WSOL_NONE = 1;
+  AUTO_UNWRAP_WSOL_ALL = 2;
 }
 
 enum CopyTradeBuyMode {
-  BUY_ONLY_LIMITS = 0;
-  BUY_FIXED = 1;
-  BUY_PERC_SELF = 2;
-  BUY_PERC_MASTER = 3;
+  COPY_TRADE_BUY_MODE_BUY_ONLY_LIMITS = 0;
+  COPY_TRADE_BUY_MODE_BUY_FIXED = 1;
+  COPY_TRADE_BUY_MODE_BUY_PERC_SELF = 2;
+  COPY_TRADE_BUY_MODE_BUY_PERC_MASTER = 3;
 }
 
 enum CopyTradeSellAmountFilterMode {
-  VALUE = 0;
-  PERCENTAGE = 1;
+  COPY_TRADE_SELL_AMOUNT_FILTER_MODE_VALUE = 0;
+  COPY_TRADE_SELL_AMOUNT_FILTER_MODE_PERCENTAGE = 1;
 }
 
 enum CopyTradeSellMode {
-  SELL_PERC_SELF = 0;
-  SELL_PERC_MASTER = 1;
-  SELL_ONLY_LIMITS = 2;
-  SELL_FIXED = 3;
-  SELL_INIT = 4;
+  COPY_TRADE_SELL_MODE_SELL_PERC_SELF = 0;
+  COPY_TRADE_SELL_MODE_SELL_PERC_MASTER = 1;
+  COPY_TRADE_SELL_MODE_SELL_ONLY_LIMITS = 2;
+  COPY_TRADE_SELL_MODE_SELL_FIXED = 3;
+  COPY_TRADE_SELL_MODE_SELL_INIT = 4;
 }
 
 enum CtMigrationFilter {
-  NO_FILTER = 0;
-  ONLY_BEFORE = 1;
-  ONLY_AFTER = 2;
+  CT_MIGRATION_FILTER_NO_FILTER = 0;
+  CT_MIGRATION_FILTER_ONLY_BEFORE = 1;
+  CT_MIGRATION_FILTER_ONLY_AFTER = 2;
 }
 
 enum DexType {
-  PUMP = 0;
-  PUMP_AMM = 1;
-  RAY_AMM = 2;
-  RAY_CPMM = 3;
-  RAY_LL = 4;
-  METEORA_DLMM = 5;
-  RAY_CLMM = 6;
-  METEORA_DBC = 7;
-  METEORA_DAMM_V2 = 8;
+  DEX_TYPE_PUMP = 0;
+  DEX_TYPE_PUMP_AMM = 1;
+  DEX_TYPE_RAY_AMM = 2;
+  DEX_TYPE_RAY_CPMM = 3;
+  DEX_TYPE_RAY_LL = 4;
+  DEX_TYPE_METEORA_DLMM = 5;
+  DEX_TYPE_RAY_CLMM = 6;
+  DEX_TYPE_METEORA_DBC = 7;
+  DEX_TYPE_METEORA_DAMM_V2 = 8;
 }
 
 enum Direction {
-  ABOVE = 0;
-  BELOW = 1;
+  DIRECTION_ABOVE = 0;
+  DIRECTION_BELOW = 1;
 }
 
 enum FeeMode {
-  AUTO = 0;
-  EXACT = 1;
+  FEE_MODE_AUTO = 0;
+  FEE_MODE_EXACT = 1;
 }
 
 enum FollowSwaps {
-  FOLLOW_OFF = 0;
-  FIRST = 1;
-  ALL = 2;
-  CUSTOM = 3;
+  FOLLOW_SWAPS_FOLLOW_OFF = 0;
+  FOLLOW_SWAPS_FIRST = 1;
+  FOLLOW_SWAPS_ALL = 2;
+  FOLLOW_SWAPS_CUSTOM = 3;
 }
 
 enum LimitOrderFailure {
-  DURABLE_NONCE_UNAVAILABLE = 0;
-  BUY_PRICE_IMPACT_OR_SLIPPAGE_EXCEEDED = 1;
-  INSUFFICIENT_BALANCE = 2;
-  ZERO_AMOUNT = 3;
-  NO_POOL = 4;
-  NO_ACTIVE_POOL = 5;
-  NO_TRANSACTION_SIGNATURES = 6;
-  TRANSACTION_TIMED_OUT = 7;
-  TRANSACTION_FAILED = 8;
-  INVALID_ORDER_OR_WALLET = 9;
-  BATCH_REJECTED = 10;
-  DLMM_TWO_HOP_ARRAY_LIMIT = 11;
-  UNFAVORABLE_SOL_QUOTE_RATE = 12;
-  UNFAVORABLE_USD_QUOTE_RATE = 13;
-  NO_KNOWN_QUOTE_ROUTE = 14;
-  CLMM_ROUTE_UNAVAILABLE = 15;
-  CLMM_TWO_HOP_ARRAY_LIMIT = 16;
-  SWAP_BUDGET_TOO_SMALL = 17;
-  INVALID_ROUTE = 18;
-  NO_BUY_ROUTE = 19;
-  TAX_EXCEEDED = 20;
-  TAX_UNAVAILABLE = 21;
-  UNFAVORABLE_ROUTE = 22;
-  STALE_DATA_PROTECTION = 23;
+  LIMIT_ORDER_FAILURE_DURABLE_NONCE_UNAVAILABLE = 0;
+  LIMIT_ORDER_FAILURE_BUY_PRICE_IMPACT_OR_SLIPPAGE_EXCEEDED = 1;
+  LIMIT_ORDER_FAILURE_INSUFFICIENT_BALANCE = 2;
+  LIMIT_ORDER_FAILURE_ZERO_AMOUNT = 3;
+  LIMIT_ORDER_FAILURE_NO_POOL = 4;
+  LIMIT_ORDER_FAILURE_NO_ACTIVE_POOL = 5;
+  LIMIT_ORDER_FAILURE_NO_TRANSACTION_SIGNATURES = 6;
+  LIMIT_ORDER_FAILURE_TRANSACTION_TIMED_OUT = 7;
+  LIMIT_ORDER_FAILURE_TRANSACTION_FAILED = 8;
+  LIMIT_ORDER_FAILURE_INVALID_ORDER_OR_WALLET = 9;
+  LIMIT_ORDER_FAILURE_BATCH_REJECTED = 10;
+  LIMIT_ORDER_FAILURE_DLMM_TWO_HOP_ARRAY_LIMIT = 11;
+  LIMIT_ORDER_FAILURE_UNFAVORABLE_SOL_QUOTE_RATE = 12;
+  LIMIT_ORDER_FAILURE_UNFAVORABLE_USD_QUOTE_RATE = 13;
+  LIMIT_ORDER_FAILURE_NO_KNOWN_QUOTE_ROUTE = 14;
+  LIMIT_ORDER_FAILURE_CLMM_ROUTE_UNAVAILABLE = 15;
+  LIMIT_ORDER_FAILURE_CLMM_TWO_HOP_ARRAY_LIMIT = 16;
+  LIMIT_ORDER_FAILURE_SWAP_BUDGET_TOO_SMALL = 17;
+  LIMIT_ORDER_FAILURE_INVALID_ROUTE = 18;
+  LIMIT_ORDER_FAILURE_NO_BUY_ROUTE = 19;
+  LIMIT_ORDER_FAILURE_TAX_EXCEEDED = 20;
+  LIMIT_ORDER_FAILURE_TAX_UNAVAILABLE = 21;
+  LIMIT_ORDER_FAILURE_UNFAVORABLE_ROUTE = 22;
+  LIMIT_ORDER_FAILURE_STALE_DATA_PROTECTION = 23;
 }
 
 enum MarketExecuteMode {
-  ALWAYS = 0;
-  ONLY_IN_PROFIT = 1;
-  ONLY_IN_LOSS = 2;
+  MARKET_EXECUTE_MODE_ALWAYS = 0;
+  MARKET_EXECUTE_MODE_ONLY_IN_PROFIT = 1;
+  MARKET_EXECUTE_MODE_ONLY_IN_LOSS = 2;
 }
 
 enum MigrationStatus {
-  PRE = 0;
-  POST = 1;
-  NON_MIGRATABLE = 2;
+  MIGRATION_STATUS_PRE = 0;
+  MIGRATION_STATUS_POST = 1;
+  MIGRATION_STATUS_NON_MIGRATABLE = 2;
 }
 
 enum OrderStatus {
-  EXECUTE = 0;
-  SKIP = 1;
-  REMOVE = 2;
+  ORDER_STATUS_EXECUTE = 0;
+  ORDER_STATUS_SKIP = 1;
+  ORDER_STATUS_REMOVE = 2;
 }
 
 enum ProcKind {
-  AURA = 0;
-  JITO = 1;
-  BLOXROUTE = 2;
-  NOZOMI = 3;
-  NEXT_BLOCK = 4;
-  SLOT0 = 5;
-  ASTRA = 6;
-  BLOCK_RAZOR = 7;
-  NODE1 = 8;
-  TPU_PEN = 9;
-  HELIUS = 10;
-  STELLIUM = 11;
-  SOYAS = 12;
-  FALCON = 13;
-  RAIDEN = 14;
-  CIRCULAR = 15;
-  FLASH_BLOCK = 16;
-  MERIDIAN = 17;
-  BLOCKSPRINT = 18;
-  LANDX = 19;
-  MANKA = 20;
-  BLOCKRUSH = 21;
+  PROC_KIND_AURA = 0;
+  PROC_KIND_JITO = 1;
+  PROC_KIND_BLOXROUTE = 2;
+  PROC_KIND_NOZOMI = 3;
+  PROC_KIND_NEXT_BLOCK = 4;
+  PROC_KIND_SLOT0 = 5;
+  PROC_KIND_ASTRA = 6;
+  PROC_KIND_BLOCK_RAZOR = 7;
+  PROC_KIND_NODE1 = 8;
+  PROC_KIND_TPU_PEN = 9;
+  PROC_KIND_HELIUS = 10;
+  PROC_KIND_STELLIUM = 11;
+  PROC_KIND_SOYAS = 12;
+  PROC_KIND_FALCON = 13;
+  PROC_KIND_RAIDEN = 14;
+  PROC_KIND_CIRCULAR = 15;
+  PROC_KIND_FLASH_BLOCK = 16;
+  PROC_KIND_MERIDIAN = 17;
+  PROC_KIND_BLOCKSPRINT = 18;
+  PROC_KIND_LANDX = 19;
+  PROC_KIND_MANKA = 20;
+  PROC_KIND_BLOCKRUSH = 21;
 }
 
 enum SnipeBuyAmount {
-  FIXED = 0;
-  PERC_SELF = 1;
+  SNIPE_BUY_AMOUNT_FIXED = 0;
+  SNIPE_BUY_AMOUNT_PERC_SELF = 1;
 }
 
 enum SnipeSellAmount {
-  FIXED = 0;
-  PERC_SELF = 1;
-  INIT = 2;
+  SNIPE_SELL_AMOUNT_FIXED = 0;
+  SNIPE_SELL_AMOUNT_PERC_SELF = 1;
+  SNIPE_SELL_AMOUNT_INIT = 2;
 }
 
 enum SwapFailure {
-  DURABLE_NONCE_UNAVAILABLE = 0;
-  INSUFFICIENT_BALANCE = 1;
-  ZERO_AMOUNT = 2;
-  PRICE_IMPACT_EXCEEDED = 3;
-  WALLET_NOT_FOUND = 4;
-  NO_TRANSACTION_SIGNATURES = 5;
-  NO_ENABLED_EVENTS = 6;
-  NO_ENABLED_ACTIONS = 7;
-  ATTEMPTS_EXHAUSTED = 8;
-  DLMM_TWO_HOP_ARRAY_LIMIT = 9;
-  UNFAVORABLE_SOL_QUOTE_RATE = 10;
-  UNFAVORABLE_USD_QUOTE_RATE = 11;
-  NO_KNOWN_QUOTE_ROUTE = 12;
-  CLMM_ROUTE_UNAVAILABLE = 13;
-  CLMM_TWO_HOP_ARRAY_LIMIT = 14;
-  SWAP_BUDGET_TOO_SMALL = 15;
-  INVALID_ROUTE = 16;
-  NO_BUY_ROUTE = 17;
-  TAX_EXCEEDED = 18;
-  TAX_UNAVAILABLE = 19;
-  UNFAVORABLE_ROUTE = 20;
-  STALE_DATA_PROTECTION = 21;
-  TASK_INACTIVE = 22;
-  BUY_LIMIT_EXHAUSTED = 23;
+  SWAP_FAILURE_DURABLE_NONCE_UNAVAILABLE = 0;
+  SWAP_FAILURE_INSUFFICIENT_BALANCE = 1;
+  SWAP_FAILURE_ZERO_AMOUNT = 2;
+  SWAP_FAILURE_PRICE_IMPACT_EXCEEDED = 3;
+  SWAP_FAILURE_WALLET_NOT_FOUND = 4;
+  SWAP_FAILURE_NO_TRANSACTION_SIGNATURES = 5;
+  SWAP_FAILURE_NO_ENABLED_EVENTS = 6;
+  SWAP_FAILURE_NO_ENABLED_ACTIONS = 7;
+  SWAP_FAILURE_ATTEMPTS_EXHAUSTED = 8;
+  SWAP_FAILURE_DLMM_TWO_HOP_ARRAY_LIMIT = 9;
+  SWAP_FAILURE_UNFAVORABLE_SOL_QUOTE_RATE = 10;
+  SWAP_FAILURE_UNFAVORABLE_USD_QUOTE_RATE = 11;
+  SWAP_FAILURE_NO_KNOWN_QUOTE_ROUTE = 12;
+  SWAP_FAILURE_CLMM_ROUTE_UNAVAILABLE = 13;
+  SWAP_FAILURE_CLMM_TWO_HOP_ARRAY_LIMIT = 14;
+  SWAP_FAILURE_SWAP_BUDGET_TOO_SMALL = 15;
+  SWAP_FAILURE_INVALID_ROUTE = 16;
+  SWAP_FAILURE_NO_BUY_ROUTE = 17;
+  SWAP_FAILURE_TAX_EXCEEDED = 18;
+  SWAP_FAILURE_TAX_UNAVAILABLE = 19;
+  SWAP_FAILURE_UNFAVORABLE_ROUTE = 20;
+  SWAP_FAILURE_STALE_DATA_PROTECTION = 21;
+  SWAP_FAILURE_TASK_INACTIVE = 22;
+  SWAP_FAILURE_BUY_LIMIT_EXHAUSTED = 23;
 }
 
 enum TokenAccountKindUi {
-  ATA = 0;
-  PDA = 1;
+  TOKEN_ACCOUNT_KIND_UI_ATA = 0;
+  TOKEN_ACCOUNT_KIND_UI_PDA = 1;
 }
 
 enum TokenTypeFilter {
-  ALL = 0;
-  TOKEN = 1;
-  TOKEN2022 = 2;
+  TOKEN_TYPE_FILTER_ALL = 0;
+  TOKEN_TYPE_FILTER_TOKEN = 1;
+  TOKEN_TYPE_FILTER_TOKEN2022 = 2;
 }
 
 enum TradeType {
-  SELL = 0;
-  BUY = 1;
-  ADD_LIQUIDITY = 2;
-  REMOVE_LIQUIDITY = 3;
+  TRADE_TYPE_SELL = 0;
+  TRADE_TYPE_BUY = 1;
+  TRADE_TYPE_ADD_LIQUIDITY = 2;
+  TRADE_TYPE_REMOVE_LIQUIDITY = 3;
 }
 
 enum TxnNonce {
-  CUSTOM = 0;
-  DURABLE = 1;
-  NONE = 2;
+  TXN_NONCE_CUSTOM = 0;
+  TXN_NONCE_DURABLE = 1;
+  TXN_NONCE_NONE = 2;
 }
 
 enum UserNonceStrategy {
-  DURABLE = 0;
-  HYBRID = 1;
-  CUSTOM = 2;
-  ALL = 3;
-  ALL_HYBRID = 4;
+  USER_NONCE_STRATEGY_DURABLE = 0;
+  USER_NONCE_STRATEGY_HYBRID = 1;
+  USER_NONCE_STRATEGY_CUSTOM = 2;
+  USER_NONCE_STRATEGY_ALL = 3;
+  USER_NONCE_STRATEGY_ALL_HYBRID = 4;
 }
 
 message ActivationTime {
@@ -432,9 +428,9 @@ message CtTaskId {
 }
 
 message CtTaskTriggers {
-  HashSetAddress copy_wallets = 1;
-  HashSetAddress buy_blacklist = 2;
-  HashSetAddress sell_blacklist = 3;
+  repeated solana.Address copy_wallets = 1;
+  repeated solana.Address buy_blacklist = 2;
+  repeated solana.Address sell_blacklist = 3;
 }
 
 message CtTaskValues {
@@ -472,6 +468,7 @@ message CtTaskValues {
   CopyTradeSellAmountFilterMode sell_amount_filter_mode = 32;
   optional decisol.QuoteKind min_sell_amount_quote = 33;
   optional decisol.QuoteKind max_sell_amount_quote = 34;
+  optional uint32 max_leader_rtt_ms = 35;
 }
 
 message CtUpdate {
@@ -504,7 +501,7 @@ message CuFingerprint {
 
 message CuTokenProgram {
   bool token_2022 = 3;
-  optional bool tax = 2;
+  optional bool tax = 1;
 }
 
 message CuTradeFingerprint {
@@ -626,15 +623,6 @@ message LruPairAddressuint32 {
   uint32 v = 2;
 }
 
-message LruPairSolanaAddressAddressU8 {
-  solana.Address k = 1;
-  uint32 v = 2;
-}
-
-message LruSolanaAddressAddressU8 {
-  repeated LruPairAddressuint32 items = 1;
-}
-
 message MainUniSub {}
 
 message MakeWithdrawReq {
@@ -733,6 +721,7 @@ message RawOrder {
   uint32 slot_latency = 8;
   optional fastnum.UD128 max_tax = 9;
   FeeMode fee_mode = 10;
+  optional uint32 max_leader_rtt_ms = 11;
 }
 
 message ReferralInfo {
@@ -855,9 +844,9 @@ message SnipeTaskId {
 }
 
 message SnipeTaskTriggers {
-  HashSetAddress devs = 1;
-  HashSetAddress mints = 2;
-  HashSetAddress blacklist = 3;
+  repeated solana.Address devs = 1;
+  repeated solana.Address mints = 2;
+  repeated solana.Address blacklist = 3;
 }
 
 message SnipeTaskValues {
@@ -892,6 +881,7 @@ message SnipeTaskValues {
   optional fastnum.UD128 max_tax = 29;
   FeeMode buy_fee_mode = 30;
   FeeMode sell_fee_mode = 31;
+  optional uint32 max_leader_rtt_ms = 32;
 }
 
 message SnipeUpdate {
@@ -1315,6 +1305,10 @@ message CtUpdateFieldMaxSellAmount {
   CopyTradeSellAmountFilterMode mode = 2;
   optional decisol.QuoteKind quote = 3;
 }
+
+message CtUpdateFieldMaxLeaderRttMs {
+  optional uint32 maximum = 1;
+}
 message CtUpdateField {
   oneof value {
     bool config_limits = 1;
@@ -1415,6 +1409,7 @@ message CtUpdateField {
     CtUpdateFieldMinSellAmount min_sell_amount = 96;
     CtUpdateFieldMaxSellAmount max_sell_amount = 97;
     CopyTradeSellAmountFilterMode sell_amount_filter_mode = 98;
+    CtUpdateFieldMaxLeaderRttMs max_leader_rtt_ms = 99;
   }
 }
 
@@ -1514,6 +1509,10 @@ message ParsedTradeUi {
 message SnipeUpdateFieldMaxTax {
   optional fastnum.UD128 maximum = 1;
 }
+
+message SnipeUpdateFieldMaxLeaderRttMs {
+  optional uint32 maximum = 1;
+}
 message SnipeUpdateField {
   oneof value {
     bool buy_mode = 1;
@@ -1611,6 +1610,7 @@ message SnipeUpdateField {
     SnipeUpdateFieldMaxTax max_tax = 93;
     FeeMode buy_fee_mode = 94;
     FeeMode sell_fee_mode = 95;
+    SnipeUpdateFieldMaxLeaderRttMs max_leader_rtt_ms = 96;
   }
 }
 

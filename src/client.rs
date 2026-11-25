@@ -60,7 +60,7 @@ pub struct AuraClients<I, Ctx> {
 #[cfg(feature = "client")]
 impl<I, Ctx> AuraClients<I, Ctx>
 where
-    I: Interceptor + Clone,
+    I: Interceptor + Clone + Send + 'static,
     Ctx: UserCtxInterceptor,
 {
     #[inline]
