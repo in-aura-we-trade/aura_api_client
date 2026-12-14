@@ -1060,7 +1060,6 @@ message TxnProcessors {
   bool stellium = 11;
   bool soyas = 12;
   bool falcon = 13;
-  bool raiden = 14;
   bool circular = 15;
   bool flash_block = 16;
   bool meridian = 17;
@@ -1086,7 +1085,6 @@ message TxnProcessorsStats {
   ProcessorStats helius = 12;
   ProcessorStats soyas = 13;
   ProcessorStats falcon = 14;
-  ProcessorStats raiden = 15;
   ProcessorStats circular = 16;
   ProcessorStats flashblock = 17;
   ProcessorStats meridian = 18;

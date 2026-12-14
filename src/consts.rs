@@ -103,7 +103,6 @@ pub const HELIUS: bool = false;
 pub const STELLIUM: bool = false;
 pub const SOYAS: bool = false;
 pub const FALCON: bool = false;
-pub const RAIDEN: bool = false;
 pub const CIRCULAR: bool = false;
 pub const FLASHBLOCK: bool = false;
 pub const BLOCKSPRINT: bool = false;

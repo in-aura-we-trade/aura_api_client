@@ -3,8 +3,8 @@ use fastnum::{UD128, udec128};
 
 use crate::consts::{
     ASTRA, AURA, AURA_REVERT, BLOCK_RAZOR, BLOCKRUSH, BLOCKSPRINT, BLOXROUTE, CIRCULAR, FALCON,
-    FLASHBLOCK, HELIUS, JITO_VALIDATORS, LANDX, MANKA, MERIDIAN, NEXT_BLOCK, NODE1, NOZOMI, RAIDEN,
-    SLOT0, SOYAS, STELLIUM,
+    FLASHBLOCK, HELIUS, JITO_VALIDATORS, LANDX, MANKA, MERIDIAN, NEXT_BLOCK, NODE1, NOZOMI, SLOT0,
+    SOYAS, STELLIUM,
 };
 use crate::types::{ProcKind, ProcessorStats, TxnProcessors, TxnProcessorsStats};
 use core::fmt;
@@ -55,7 +55,6 @@ impl Default for TxnProcessors {
             stellium: STELLIUM,
             soyas: SOYAS,
             falcon: FALCON,
-            raiden: RAIDEN,
             circular: CIRCULAR,
             flash_block: FLASHBLOCK,
             meridian: MERIDIAN,
@@ -109,7 +108,6 @@ impl fmt::Display for TxnProcessorsStats {
         writeln!(f, "Jito             | {}", self.jito)?;
         writeln!(f, "Node1            | {}", self.node1)?;
         writeln!(f, "Helius           | {}", self.helius)?;
-        writeln!(f, "Raiden           | {}", self.raiden)?;
         writeln!(f, "Landx            | {}", self.landx)?;
         writeln!(f, "</pre>")
     }

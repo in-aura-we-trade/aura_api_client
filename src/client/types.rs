@@ -2233,22 +2233,28 @@ pub mod types {
         pub soyas: bool,
         #[serde(default, skip_serializing)]
         pub falcon: bool,
-        #[serde(default = "crate::serde_true")]
-        pub raiden: bool,
         #[serde(default, skip_serializing)]
+        #[proto(tag = 15)]
         pub circular: bool,
         #[serde(default, skip_serializing)]
+        #[proto(tag = 16)]
         pub flash_block: bool,
         #[serde(default, skip_serializing, alias = "moon")]
+        #[proto(tag = 17)]
         pub meridian: bool,
         #[serde(default, skip_serializing)]
+        #[proto(tag = 18)]
         pub blocksprint: bool,
+        #[proto(tag = 19)]
         pub aura_revert: bool,
         #[serde(default = "crate::serde_true")]
+        #[proto(tag = 20)]
         pub landx: bool,
         #[serde(default, skip_serializing)]
+        #[proto(tag = 21)]
         pub manka: bool,
         #[serde(default, skip_serializing)]
+        #[proto(tag = 22)]
         pub blockrush: bool,
     }
 
@@ -2269,13 +2275,19 @@ pub mod types {
         pub helius: ProcessorStats,
         pub soyas: ProcessorStats,
         pub falcon: ProcessorStats,
-        pub raiden: ProcessorStats,
+        #[proto(tag = 16)]
         pub circular: ProcessorStats,
+        #[proto(tag = 17)]
         pub flashblock: ProcessorStats,
+        #[proto(tag = 18)]
         pub meridian: ProcessorStats,
+        #[proto(tag = 19)]
         pub blocksprint: ProcessorStats,
+        #[proto(tag = 20)]
         pub landx: ProcessorStats,
+        #[proto(tag = 21)]
         pub manka: ProcessorStats,
+        #[proto(tag = 22)]
         pub blockrush: ProcessorStats,
     }
 
