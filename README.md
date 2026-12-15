@@ -101,6 +101,36 @@ entries. Deleting entries/tasks releases capacity; duplicating a task requires
 capacity for its copied entries. Blacklist, quote-whitelist and task-count
 limits are unchanged.
 
+### Sell output mint
+
+`SwapAmount::SellPerc`, `SellOut` and `SellInit` accept an optional `quote_output`.
+Leave it at `None` to let the router choose the settlement mint. A supplied
+mint is mandatory for the entire route. A missing, unpriced or unsafe route
+fails without substituting another asset. For example, this request sells
+half the position for USDC.
+
+```rust
+use aura_api_client::types::{QuoteOutput, SwapAmount};
+use decisol::{QuoteLamportsKind, udec128};
+
+let output = Some(QuoteOutput::Known(QuoteLamportsKind::Usdc));
+let half = SwapAmount::SellPerc { amount: udec128!(0.5), quote_output: output };
+```
+
+Known quotes are `Usdc`, `Usdt`, `Usd1` and SOL (`Lamports` or `Wsol`).
+SOL output uses the WSOL mint and the wallet's existing unwrap settings.
+SOL and WSOL cannot be sell inputs. To spend SOL, buy the desired token
+using a SOL-denominated amount.
+A route that returns over 5% less value than the best automatic route at
+the same input is rejected.
+`QuoteOutput::Custom(mint)` requires a valid SOL valuation of that mint.
+Use `SwapAmount::sell_out(value, output)` for a fixed `QuoteLamports` value.
+The original amount and kind still specify the sizing currency. For example,
+`SwapAmount::sell_out(QuoteLamportsKind::Wsol.one(), output)` requests one
+SOL worth of USDC. `SellInit` uses the position's initial value instead.
+Deploy the updated server before sending pinned requests, since older
+servers can ignore unknown protobuf fields.
+
 ### Copy-trade sell trigger amounts
 
 `CtTaskValues.min_sell_amount` and `max_sell_amount` filter the watched wallet's

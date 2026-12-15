@@ -118,29 +118,10 @@ impl ApiLimitOrder {
         }
     }
     pub const fn set_perc_amount(&mut self, v: UD128) {
-        match &mut self.order.amount {
-            SwapAmount::SellInit | SwapAmount::SellOut(_) => {
-                self.order.amount = SwapAmount::SellPerc { amount: v }
-            }
-            SwapAmount::Buy(_) => self.order.amount = SwapAmount::BuyPerc { amount: v },
-
-            SwapAmount::BuyPerc { amount } | SwapAmount::SellPerc { amount } => {
-                *amount = v;
-            }
-        }
+        self.order.amount.set_percentage(v);
     }
-    pub const fn set_fixed_amount(&mut self, v: QuoteLamports) {
-        match &mut self.order.amount {
-            SwapAmount::SellOut(quote_lamports) | SwapAmount::Buy(quote_lamports) => {
-                *quote_lamports = v;
-            }
-            SwapAmount::SellPerc { amount: _ } | SwapAmount::SellInit => {
-                self.order.amount = SwapAmount::SellOut(v);
-            }
-            SwapAmount::BuyPerc { amount: _ } => {
-                self.order.amount = SwapAmount::Buy(v);
-            }
-        }
+    pub fn set_fixed_amount(&mut self, v: QuoteLamports) {
+        self.order.amount.set_fixed(v);
     }
 }
 
@@ -155,9 +136,7 @@ impl SwapAmount {
     const fn order_side(&self) -> OrderSide {
         match self {
             SwapAmount::Buy(_) | SwapAmount::BuyPerc { .. } => OrderSide::Buy,
-            SwapAmount::SellPerc { .. } | SwapAmount::SellOut(_) | SwapAmount::SellInit => {
-                OrderSide::Sell
-            }
+            SwapAmount::SellPerc { .. } | SwapAmount::SellOut { .. } | SwapAmount::SellInit { .. } => OrderSide::Sell,
         }
     }
 
@@ -391,15 +370,17 @@ impl<'a> OrderKind<'a> {
 
 impl SwapAmount {
     pub fn to_string_ui(&self) -> String {
+        let fixed = |value: QuoteLamports| match value.quote_kind() {
+            decisol::QuoteKind::Usd => format!("💰{value:.2} $"),
+            decisol::QuoteKind::Sol => format!("💰{value:.2} SOL"),
+        };
         match self {
-            SwapAmount::SellOut(v) | SwapAmount::Buy(v) => match v.quote_kind() {
-                decisol::QuoteKind::Usd => format!("💰{:.2} $", v),
-                decisol::QuoteKind::Sol => format!("💰{:.2} SOL", v),
-            },
-            SwapAmount::SellPerc { amount } | SwapAmount::BuyPerc { amount } => {
+            SwapAmount::Buy(value) => fixed(*value),
+            SwapAmount::SellOut { amount, kind, .. } => fixed(kind.value(*amount)),
+            SwapAmount::SellPerc { amount, .. } | SwapAmount::BuyPerc { amount } => {
                 format!("💰{:.1}%", *amount * udec128!(100))
             }
-            SwapAmount::SellInit => "💰INIT".to_string(),
+            SwapAmount::SellInit { .. } => "💰INIT".to_string(),
         }
     }
 }

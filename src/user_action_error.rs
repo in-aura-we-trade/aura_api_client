@@ -44,6 +44,12 @@ impl From<&SwapFailure> for &'static str {
             SwapFailure::UnfavorableUsdQuoteRate => {
                 "Swap aborted: USD (USDC, USDT or USD1) would buy over 5% less custom quote than an equivalent SOL/WSOL budget, and this wallet has insufficient spendable SOL/WSOL for the better route. Add SOL/WSOL for that route, or acquire the custom quote first."
             }
+            SwapFailure::RequestedQuoteUnavailable => {
+                "Sell skipped because no eligible route reaches the requested output mint."
+            }
+            SwapFailure::UnfavorableSell => {
+                "Sell skipped because the requested output would return over 5% less value than the best available route."
+            }
             SwapFailure::NoKnownQuoteRoute => {
                 "Swap aborted: no eligible sell route to SOL/WSOL, USDC, USDT or USD1 is available within two swaps."
             }
@@ -126,6 +132,12 @@ impl From<&LimitOrderFailure> for &'static str {
             }
             LimitOrderFailure::UnfavorableUsdQuoteRate => {
                 "Order was deleted because USD (USDC, USDT or USD1) would buy over 5% less custom quote than an equivalent SOL/WSOL budget, and this wallet has insufficient spendable SOL/WSOL for the better route. Add SOL/WSOL for that route, or acquire the custom quote first."
+            }
+            LimitOrderFailure::RequestedQuoteUnavailable => {
+                "Order is waiting because no eligible route reaches the requested output mint."
+            }
+            LimitOrderFailure::UnfavorableSell => {
+                "Order is waiting because the requested output would return over 5% less value than the best available route."
             }
             LimitOrderFailure::NoKnownQuoteRoute => {
                 "Sell could not execute: no eligible route to SOL/WSOL, USDC, USDT or USD1 is available within two swaps."

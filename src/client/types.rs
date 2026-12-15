@@ -1057,6 +1057,8 @@ pub mod types {
         TaxUnavailable,
         UnfavorableRoute,
         StaleDataProtection,
+        RequestedQuoteUnavailable,
+        UnfavorableSell,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -1297,6 +1299,17 @@ pub mod types {
         pub denomination_mint: Address,
         pub rate: UD128,
         pub valuation_pool: ::core::option::Option<Address>,
+    }
+
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize, Copy, PartialEq, Eq)]
+    #[proto_message]
+    pub enum QuoteOutput {
+        Known(
+            QuoteLamportsKind,
+        ),
+        Custom(
+            Address,
+        ),
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -1852,6 +1865,7 @@ pub mod types {
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[serde(from = "crate::client::StoredSwapAmount")]
     #[proto_message]
     pub enum SwapAmount {
         Buy(
@@ -1862,11 +1876,16 @@ pub mod types {
         },
         SellPerc {
             amount: UD128,
+            quote_output: ::core::option::Option<QuoteOutput>,
         },
-        SellOut(
-            QuoteLamports,
-        ),
-        SellInit,
+        SellOut {
+            amount: u64,
+            kind: QuoteLamportsKind,
+            quote_output: ::core::option::Option<QuoteOutput>,
+        },
+        SellInit {
+            quote_output: ::core::option::Option<QuoteOutput>,
+        },
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -1896,6 +1915,8 @@ pub mod types {
         StaleDataProtection,
         TaskInactive,
         BuyLimitExhausted,
+        RequestedQuoteUnavailable,
+        UnfavorableSell,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]

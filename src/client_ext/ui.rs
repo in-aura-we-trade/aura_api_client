@@ -32,9 +32,9 @@ impl SwapAmount {
         match self {
             SwapAmount::Buy(_) => AmountKind::Fixed,
             SwapAmount::BuyPerc { amount: _ } => AmountKind::Perc,
-            SwapAmount::SellPerc { amount: _ } => AmountKind::Perc,
-            SwapAmount::SellOut(_) => AmountKind::Fixed,
-            SwapAmount::SellInit => AmountKind::Perc,
+            SwapAmount::SellPerc { .. } => AmountKind::Perc,
+            SwapAmount::SellOut { .. } => AmountKind::Fixed,
+            SwapAmount::SellInit { .. } => AmountKind::Perc,
         }
     }
 }

@@ -3,6 +3,29 @@
 mod api_types;
 pub use api_types::types;
 
+use types::{QuoteOutput, SwapAmount};
+
+crate::impl_swap_amount!(SwapAmount, QuoteOutput);
+
+impl SwapAmount {
+    pub fn set_fixed(&mut self, amount: decisol::QuoteLamports) {
+        *self = match self {
+            Self::Buy(_) | Self::BuyPerc { .. } => Self::Buy(amount),
+            _ => Self::sell_out(amount, self.quote_output()),
+        };
+    }
+
+    pub const fn set_percentage(&mut self, amount: decisol::UD128) {
+        *self = match self {
+            Self::Buy(_) | Self::BuyPerc { .. } => Self::BuyPerc { amount },
+            _ => Self::SellPerc {
+                amount,
+                quote_output: self.quote_output(),
+            },
+        };
+    }
+}
+
 // Keep defaults available to api-types-only consumers as well as RPC clients.
 impl Default for types::FeeMode {
     fn default() -> Self {

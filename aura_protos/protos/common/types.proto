@@ -99,6 +99,8 @@ enum LimitOrderFailure {
   LIMIT_ORDER_FAILURE_TAX_UNAVAILABLE = 21;
   LIMIT_ORDER_FAILURE_UNFAVORABLE_ROUTE = 22;
   LIMIT_ORDER_FAILURE_STALE_DATA_PROTECTION = 23;
+  LIMIT_ORDER_FAILURE_REQUESTED_QUOTE_UNAVAILABLE = 24;
+  LIMIT_ORDER_FAILURE_UNFAVORABLE_SELL = 25;
 }
 
 enum MarketExecuteMode {
@@ -180,6 +182,8 @@ enum SwapFailure {
   SWAP_FAILURE_STALE_DATA_PROTECTION = 21;
   SWAP_FAILURE_TASK_INACTIVE = 22;
   SWAP_FAILURE_BUY_LIMIT_EXHAUSTED = 23;
+  SWAP_FAILURE_REQUESTED_QUOTE_UNAVAILABLE = 24;
+  SWAP_FAILURE_UNFAVORABLE_SELL = 25;
 }
 
 enum TokenAccountKindUi {
@@ -1504,6 +1508,14 @@ message ParsedTradeUi {
   }
 }
 
+
+message QuoteOutput {
+  oneof value {
+    decisol.QuoteLamportsKind known = 1;
+    solana.Address custom = 2;
+  }
+}
+
 message SnipeUpdateFieldMaxTax {
   optional fastnum.UD128 maximum = 1;
 }
@@ -1618,15 +1630,24 @@ message SwapAmountBuyPerc {
 
 message SwapAmountSellPerc {
   fastnum.UD128 amount = 1;
+  optional QuoteOutput quote_output = 2;
 }
 
-message SwapAmountSellInit {}
+message SwapAmountSellOut {
+  uint64 amount = 1;
+  decisol.QuoteLamportsKind kind = 2;
+  optional QuoteOutput quote_output = 3;
+}
+
+message SwapAmountSellInit {
+  optional QuoteOutput quote_output = 1;
+}
 message SwapAmount {
   oneof value {
     decisol.QuoteLamports buy = 1;
     SwapAmountBuyPerc buy_perc = 2;
     SwapAmountSellPerc sell_perc = 3;
-    decisol.QuoteLamports sell_out = 4;
+    SwapAmountSellOut sell_out = 4;
     SwapAmountSellInit sell_init = 5;
   }
 }
