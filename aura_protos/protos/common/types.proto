@@ -55,6 +55,7 @@ enum DexType {
   DEX_TYPE_RAY_CLMM = 6;
   DEX_TYPE_METEORA_DBC = 7;
   DEX_TYPE_METEORA_DAMM_V2 = 8;
+  DEX_TYPE_METEORA_DLMM_PRO = 9;
 }
 
 enum Direction {
@@ -268,6 +269,8 @@ message AtomicDexCU {
   uint32 meteora_dbc_sell = 27;
   uint32 meteora_damm_v2_buy = 29;
   uint32 meteora_damm_v2_sell = 30;
+  uint32 meteora_dlmm_pro_buy = 32;
+  uint32 meteora_dlmm_pro_sell = 33;
 }
 
 message BalanceShortfall {
@@ -425,6 +428,7 @@ message CtTaskFlags {
   bool ray_clmm = 62;
   bool meteora_dbc = 63;
   bool meteora_damm_v2 = 64;
+  bool meteora_dlmm_pro = 65;
 }
 
 message CtTaskId {
@@ -535,7 +539,10 @@ message DeleteOrders {
 
 message DexCuResponse {
   AtomicDexCU user = 1;
-  repeated CollectedCuStats collected = 2;
+}
+
+message DexCuStatsResponse {
+  repeated CollectedCuStats collected = 1;
 }
 
 message Done {}
@@ -567,6 +574,8 @@ message FetchInfoResponse {
 message GetCfgIds {}
 
 message GetDexCu {}
+
+message GetDexCuStats {}
 
 message GetLimitOrders {}
 
@@ -841,6 +850,7 @@ message SnipeTaskFlags {
   bool ray_clmm = 57;
   bool meteora_dbc = 58;
   bool meteora_damm_v2 = 59;
+  bool meteora_dlmm_pro = 60;
 }
 
 message SnipeTaskId {
@@ -1412,6 +1422,7 @@ message CtUpdateField {
     CtUpdateFieldMaxSellAmount max_sell_amount = 97;
     CopyTradeSellAmountFilterMode sell_amount_filter_mode = 98;
     CtUpdateFieldMaxLeaderRttMs max_leader_rtt_ms = 99;
+    bool meteora_dlmm_pro = 100;
   }
 }
 
@@ -1621,6 +1632,7 @@ message SnipeUpdateField {
     FeeMode buy_fee_mode = 94;
     FeeMode sell_fee_mode = 95;
     SnipeUpdateFieldMaxLeaderRttMs max_leader_rtt_ms = 96;
+    bool meteora_dlmm_pro = 97;
   }
 }
 

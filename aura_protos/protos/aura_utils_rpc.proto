@@ -24,4 +24,5 @@ service AuraUtilsRpc {
   rpc UpdateNonces(types.UpdateNoncesReq) returns (types.UpdateNoncesResp);
   rpc DexCuSet(types.AtomicDexCU) returns (types.Done);
   rpc DexCuGet(types.GetDexCu) returns (types.DexCuResponse);
+  rpc DexCuStatsGet(types.GetDexCuStats) returns (types.DexCuStatsResponse);
 }

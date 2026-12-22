@@ -30,6 +30,8 @@ impl DexCu {
         meteora_dbc_sell: crate::consts::METEORA_DBC_SELL_CU,
         meteora_damm_v2_buy: crate::consts::METEORA_DAMM_V2_BUY_CU,
         meteora_damm_v2_sell: crate::consts::METEORA_DAMM_V2_SELL_CU,
+        meteora_dlmm_pro_buy: crate::consts::METEORA_DLMM_PRO_BUY_CU,
+        meteora_dlmm_pro_sell: crate::consts::METEORA_DLMM_PRO_SELL_CU,
         wsol: WsolSettings {
             auto_wrap: true,
             auto_unwrap: crate::types::AutoUnwrapWsol::Partial,

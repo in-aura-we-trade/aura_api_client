@@ -66,6 +66,16 @@ pub const RAY_CLMM_MAX_CU: u32 = 100_000;
 pub const RAY_CLMM_BUY_CU: u32 = 71_000; // 61,574 (first buys were lower)
 pub const RAY_CLMM_SELL_CU: u32 = 80_000; // 60,403 exhausted; profiled paths also need private model headroom.
 
+// Fallback when the quote has no DLMM Pro tick work counters.
+pub const METEORA_DLMM_PRO_BUY_CU: u32 = 55_000;
+pub const METEORA_DLMM_PRO_SELL_CU: u32 = 55_000;
+pub const fn meteora_dlmm_pro_buy_cu() -> u32 {
+    METEORA_DLMM_PRO_BUY_CU
+}
+pub const fn meteora_dlmm_pro_sell_cu() -> u32 {
+    METEORA_DLMM_PRO_SELL_CU
+}
+
 pub const METEORA_DBC_BUY_CU: u32 = 100_000;
 pub const METEORA_DBC_SELL_CU: u32 = 100_000;
 pub const METEORA_DAMM_V2_BUY_CU: u32 = 25_000;

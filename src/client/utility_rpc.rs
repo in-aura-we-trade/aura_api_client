@@ -9,8 +9,10 @@ pub mod aura_utils_rpc {
     use crate::types::CreateNoncesResp;
     use crate::types::DexCu;
     use crate::types::DexCuResponse;
+    use crate::types::DexCuStatsResponse;
     use crate::types::Done;
     use crate::types::GetDexCu;
+    use crate::types::GetDexCuStats;
     use crate::types::GetVersionReq;
     use crate::types::GetVersionResp;
     use crate::types::MakeWithdrawReq;
@@ -116,6 +118,11 @@ pub mod aura_utils_rpc {
             &self,
             request: ::tonic::Request<GetDexCu>,
         ) -> ::core::result::Result<::tonic::Response<DexCuResponse>, ::tonic::Status>;
+
+        async fn dex_cu_stats_get(
+            &self,
+            request: ::tonic::Request<GetDexCuStats>,
+        ) -> ::core::result::Result<::tonic::Response<DexCuStatsResponse>, ::tonic::Status>;
 
     }
 

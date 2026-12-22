@@ -394,6 +394,8 @@ pub mod types {
         pub meteora_dbc: bool,
         #[serde(default = "crate::serde_true")]
         pub meteora_damm_v2: bool,
+        #[serde(default)]
+        pub meteora_dlmm_pro: bool,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize, Copy)]
@@ -772,6 +774,9 @@ pub mod types {
         MaxLeaderRttMs {
             maximum: ::core::option::Option<u32>,
         },
+        MeteoraDlmmPro(
+            bool,
+        ),
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -896,12 +901,23 @@ pub mod types {
         #[serde(default = "crate::consts::meteora_damm_v2_sell_cu")]
         #[proto(tag = 30)]
         pub meteora_damm_v2_sell: u32,
+        #[serde(default = "crate::consts::meteora_dlmm_pro_buy_cu")]
+        #[proto(tag = 32)]
+        pub meteora_dlmm_pro_buy: u32,
+        #[serde(default = "crate::consts::meteora_dlmm_pro_sell_cu")]
+        #[proto(tag = 33)]
+        pub meteora_dlmm_pro_sell: u32,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
     #[proto_message]
     pub struct DexCuResponse {
         pub user: DexCu,
+    }
+
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[proto_message]
+    pub struct DexCuStatsResponse {
         pub collected: ::proto_rs::alloc::vec::Vec<CollectedCuStats>,
     }
 
@@ -917,6 +933,7 @@ pub mod types {
         RayClmm,
         MeteoraDbc,
         MeteoraDammV2,
+        MeteoraDlmmPro,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize, Copy)]
@@ -985,6 +1002,10 @@ pub mod types {
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
     #[proto_message]
     pub struct GetDexCu;
+
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[proto_message]
+    pub struct GetDexCuStats;
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
     #[proto_message]
@@ -1500,6 +1521,8 @@ pub mod types {
         pub meteora_dbc: bool,
         #[serde(default = "crate::serde_true")]
         pub meteora_damm_v2: bool,
+        #[serde(default)]
+        pub meteora_dlmm_pro: bool,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize, Copy)]
@@ -1855,6 +1878,9 @@ pub mod types {
         MaxLeaderRttMs {
             maximum: ::core::option::Option<u32>,
         },
+        MeteoraDlmmPro(
+            bool,
+        ),
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
