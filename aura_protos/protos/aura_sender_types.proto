@@ -20,8 +20,6 @@ message AuraMeta {
   bool revert_endpoint = 2;
 }
 
-message FalconMeta {}
-
 message HeliusMeta {
   bool sqwos_only = 1;
 }
@@ -29,25 +27,11 @@ message HeliusMeta {
 message SendProcessors {
   bool jito = 1;
   AuraMeta aura = 2;
-  bool bloxroute = 3;
-  bool nozomi = 4;
-  bool next_block = 5;
-  bool slot0 = 6;
-  bool astra = 7;
-  bool block_razor = 8;
-  bool node1 = 9;
-  optional HeliusMeta helius = 10;
-  bool stellium = 11;
-  bool soyas = 12;
-  optional FalconMeta falcon = 13;
-  bool raiden = 14;
-  bool circular = 15;
-  bool flash_block = 16;
-  bool blocksprint = 17;
-  bool landx = 18;
-  bool manka = 19;
-  bool blockrush = 20;
-  bool meridian = 21;
+  bool nozomi = 3;
+  bool astra = 4;
+  bool node1 = 5;
+  optional HeliusMeta helius = 6;
+  bool landx = 7;
 }
 
 message TxnData {

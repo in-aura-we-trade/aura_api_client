@@ -176,6 +176,20 @@ impl Display for LimitOrderFailure {
     }
 }
 
+// Older messages without details use the original mint-specific reason.
+// New senders can supply a more precise cause without changing wire tags.
+fn format_swap_failure(
+    f: &mut core::fmt::Formatter<'_>,
+    reason: &SwapFailure,
+    details: Option<&str>,
+) -> core::fmt::Result {
+    if let (SwapFailure::StaleDataProtection, Some(cause)) = (reason, details) {
+        return f.write_str(cause);
+    }
+    write!(f, "{reason}")?;
+    format_details(f, details)
+}
+
 impl Display for UserActionError {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         match self {
@@ -185,8 +199,8 @@ impl Display for UserActionError {
                 alternative_route,
                 details,
             } => {
-                write!(f, "Swap failed\n{reason}")?;
-                format_details(f, details.as_deref())?;
+                writeln!(f, "Swap failed")?;
+                format_swap_failure(f, reason, details.as_deref())?;
                 format_alternative(f, alternative_route.as_ref())?;
                 write!(f, "\n\nMint: {mint}")
             }
@@ -200,8 +214,13 @@ impl Display for UserActionError {
                 alternative_route,
                 details,
             } => {
-                write!(f, "Limit order stopped\n{reason}")?;
-                format_details(f, details.as_deref())?;
+                if let LimitOrderFailure::StaleDataProtection = reason {
+                    writeln!(f, "Limit order")?;
+                    f.write_str(details.as_deref().unwrap_or_else(|| reason.into()))?;
+                } else {
+                    write!(f, "Limit order stopped\n{reason}")?;
+                    format_details(f, details.as_deref())?;
+                }
                 format_alternative(f, alternative_route.as_ref())?;
                 write!(f, "\n\nMint: {mint}")
             }
@@ -213,8 +232,8 @@ impl Display for UserActionError {
                 alternative_route,
                 details,
             } => {
-                write!(f, "Snipe failed\nTask: {task_name}\n{reason}")?;
-                format_details(f, details.as_deref())?;
+                writeln!(f, "Snipe failed\nTask: {task_name}")?;
+                format_swap_failure(f, reason, details.as_deref())?;
                 format_alternative(f, alternative_route.as_ref())?;
                 write!(f, "\n\nMint: {mint}")
             }
@@ -227,11 +246,11 @@ impl Display for UserActionError {
                 alternative_route,
                 details,
             } => {
-                write!(f, "Copytrade failed\nConfig: {config_name}\n{reason}")?;
+                writeln!(f, "Copytrade failed\nConfig: {config_name}")?;
+                format_swap_failure(f, reason, details.as_deref())?;
                 if let Some(balance) = balance_shortfall {
                     write!(f, "\n{balance}")?;
                 }
-                format_details(f, details.as_deref())?;
                 format_alternative(f, alternative_route.as_ref())?;
                 write!(f, "\n\nMint: {mint}")
             }

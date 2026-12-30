@@ -1176,6 +1176,26 @@ pub mod types {
         pub is_2022: bool,
     }
 
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[proto_message]
+    pub struct OrderEditResult {
+        pub id: ::core::option::Option<OrderId>,
+        pub status: OrderEditStatus,
+    }
+
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[proto_message]
+    pub enum OrderEditStatus {
+        Invalid,
+        Placed,
+        NotFound,
+        InFlight,
+        AtCapacity,
+        Duplicate,
+        AlreadyActive,
+        Conflict,
+    }
+
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize, Copy)]
     #[proto_message]
     pub enum OrderEventTrigger {
@@ -1365,6 +1385,8 @@ pub mod types {
         pub fee_mode: FeeMode,
         #[serde(default)]
         pub max_leader_rtt_ms: ::core::option::Option<u32>,
+        #[serde(default)]
+        pub max_price_impact: ::core::option::Option<UD128>,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -2183,6 +2205,7 @@ pub mod types {
     #[proto_message]
     pub struct TradeResponse {
         pub slot: u64,
+        pub order_results: ::proto_rs::alloc::vec::Vec<OrderEditResult>,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -2292,6 +2315,7 @@ pub mod types {
         #[serde(default, skip_serializing)]
         #[proto(tag = 18)]
         pub blocksprint: bool,
+        #[serde(default = "crate::serde_true")]
         #[proto(tag = 19)]
         pub aura_revert: bool,
         #[serde(default = "crate::serde_true")]
@@ -2370,7 +2394,7 @@ pub mod types {
     #[proto_message]
     pub struct UpdateLimitOrdersResponse {
         pub total_orders: u32,
-        pub ids: ::proto_rs::alloc::vec::Vec<OrderId>,
+        pub results: ::proto_rs::alloc::vec::Vec<OrderEditResult>,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]

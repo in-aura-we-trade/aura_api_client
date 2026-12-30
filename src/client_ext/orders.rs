@@ -549,86 +549,21 @@ impl RawOrder {
     }
 }
 
+/// Compare the full wire order including wallet, timing and filters.
 #[derive(Default)]
 pub struct MarketOrdersDeduper {
-    dev_buy: MarketOrdersDeduperKind,
-    dev_sell: MarketOrdersDeduperKind,
-    migration: MarketOrdersDeduperKind,
-    imm: MarketOrdersDeduperKind,
+    seen: std::collections::HashSet<Vec<u8>>,
 }
 impl MarketOrdersDeduper {
     pub fn read(mut self, orders: &[ApiLimitOrder]) -> Self {
-        for ord in orders {
-            match ord.trigger {
-                OrderEventTrigger::Immediate => self.imm.read(ord),
-                OrderEventTrigger::Migration => self.migration.read(ord),
-                OrderEventTrigger::DevBuy { filter: _ } => self.dev_buy.read(ord),
-                OrderEventTrigger::DevSell { filter: _ } => self.dev_sell.read(ord),
-            }
+        for order in orders {
+            self.dedup(order);
         }
         self
     }
-    pub const fn dedup(&mut self, ord: &ApiLimitOrder) -> bool {
-        match ord.trigger {
-            OrderEventTrigger::Immediate => self.imm.dedup(ord),
-            OrderEventTrigger::Migration => self.migration.dedup(ord),
-            OrderEventTrigger::DevBuy { filter: _ } => self.dev_buy.dedup(ord),
-            OrderEventTrigger::DevSell { filter: _ } => self.dev_sell.dedup(ord),
-        }
-    }
-}
 
-#[derive(Default)]
-struct MarketOrdersDeduperKind {
-    always: MarketKind,
-    in_profit: MarketKind,
-    in_loss: MarketKind,
-}
-
-#[derive(Default)]
-struct MarketKind {
-    buy: bool,
-    sell: bool,
-}
-
-impl MarketOrdersDeduperKind {
-    const fn read(&mut self, ord: &ApiLimitOrder) {
-        let kind = if let Target::Market { mode } = &ord.order.target {
-            match mode {
-                MarketExecuteMode::Always => &mut self.always,
-                MarketExecuteMode::OnlyInProfit => &mut self.in_profit,
-                MarketExecuteMode::OnlyInLoss => &mut self.in_loss,
-            }
-        } else {
-            return;
-        };
-
-        let seen = match ord.order.amount.order_side() {
-            OrderSide::Buy => &mut kind.buy,
-            OrderSide::Sell => &mut kind.sell,
-        };
-        *seen = true;
-    }
-    const fn dedup(&mut self, ord: &ApiLimitOrder) -> bool {
-        let kind = if let Target::Market { mode } = &ord.order.target {
-            match mode {
-                MarketExecuteMode::Always => &mut self.always,
-                MarketExecuteMode::OnlyInProfit => &mut self.in_profit,
-                MarketExecuteMode::OnlyInLoss => &mut self.in_loss,
-            }
-        } else {
-            return false;
-        };
-
-        let seen = match ord.order.amount.order_side() {
-            OrderSide::Buy => &mut kind.buy,
-            OrderSide::Sell => &mut kind.sell,
-        };
-        if *seen {
-            true
-        } else {
-            *seen = true;
-            false
-        }
+    pub fn dedup(&mut self, order: &ApiLimitOrder) -> bool {
+        use proto_rs::ProtoEncode;
+        matches!(order.order.target, Target::Market { .. }) && !self.seen.insert(order.encode_to_vec())
     }
 }
