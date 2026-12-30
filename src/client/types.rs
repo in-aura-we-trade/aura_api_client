@@ -125,6 +125,10 @@ pub mod types {
         Error(
             UserActionError,
         ),
+        ApiKeyDisconnected {
+            label: ::proto_rs::alloc::string::String,
+            short_id: ::proto_rs::alloc::string::String,
+        },
     }
 
     #[derive(Clone, Debug)]
@@ -305,6 +309,13 @@ pub mod types {
     #[proto_message]
     pub struct CtCfgIds {
         pub ids: ::proto_rs::alloc::vec::Vec<CtCfgId>,
+    }
+
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[proto_message]
+    pub struct CtImportReq {
+        pub request_id: u64,
+        pub updates: ::proto_rs::alloc::vec::Vec<CtUpdateField>,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -1425,6 +1436,10 @@ pub mod types {
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
     #[proto_message]
+    pub struct RevokeSelfReq;
+
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[proto_message]
     pub struct SellAllRequest {
         pub wallet: ::core::option::Option<Address>,
         pub sell_known_quotes: bool,
@@ -1459,6 +1474,13 @@ pub mod types {
     #[proto_message]
     pub struct SnipeCfgIds {
         pub ids: ::proto_rs::alloc::vec::Vec<SnipeCfgId>,
+    }
+
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[proto_message]
+    pub struct SnipeImportReq {
+        pub request_id: u64,
+        pub updates: ::proto_rs::alloc::vec::Vec<SnipeUpdateField>,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]

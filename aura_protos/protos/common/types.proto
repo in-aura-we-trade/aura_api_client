@@ -366,6 +366,11 @@ message CtCfgIds {
   repeated CtCfgIdProto ids = 1;
 }
 
+message CtImportReq {
+  uint64 request_id = 1;
+  repeated CtUpdateField updates = 2;
+}
+
 message CtTask {
   optional CtTaskId cfg_id = 1;
   UserId user_id = 2;
@@ -777,6 +782,8 @@ message RestoreWalletMarketsResult {
   uint32 restored_markets = 2;
 }
 
+message RevokeSelfReq {}
+
 message SellAllRequest {
   optional solana.Address wallet = 1;
   bool sell_known_quotes = 2;
@@ -797,6 +804,11 @@ message SnipeCfgIdProto {
 
 message SnipeCfgIds {
   repeated SnipeCfgIdProto ids = 1;
+}
+
+message SnipeImportReq {
+  uint64 request_id = 1;
+  repeated SnipeUpdateField updates = 2;
 }
 
 message SnipeTask {
@@ -1246,7 +1258,10 @@ message ArbProfitCheck {
   }
 }
 
-
+message BeActionApiKeyDisconnected {
+  string label = 1;
+  string short_id = 2;
+}
 message BeAction {
   oneof value {
     TradeStateUpdate trade_callback = 1;
@@ -1255,6 +1270,7 @@ message BeAction {
     Ping ping = 4;
     Pong pong = 5;
     UserActionError error = 6;
+    BeActionApiKeyDisconnected api_key_disconnected = 7;
   }
 }
 

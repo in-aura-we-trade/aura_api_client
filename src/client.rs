@@ -44,6 +44,10 @@ pub mod ct_rpc;
 #[cfg(feature = "client-generic")]
 pub mod limit_orders_rpc;
 #[cfg(feature = "client-generic")]
+pub mod login_rpc;
+#[cfg(feature = "client")]
+pub mod partner;
+#[cfg(feature = "client-generic")]
 pub mod snipe_rpc;
 #[cfg(feature = "client-generic")]
 pub mod trade_rpc;

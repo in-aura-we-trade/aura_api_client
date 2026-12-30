@@ -5,6 +5,7 @@ pub mod aura_ct_rpc {
     use crate::types::ClearAll;
     use crate::types::CreateDefCfg;
     use crate::types::CtCfgIds;
+    use crate::types::CtImportReq;
     use crate::types::CtTask;
     use crate::types::CtTaskId;
     use crate::types::CtUpdate;
@@ -19,6 +20,11 @@ pub mod aura_ct_rpc {
 
     #[proto_rpc(rpc_package = "aura_ct_rpc", rpc_server = false, rpc_client = true, rpc_client_ctx = "UserCtxInterceptor")]
     pub trait AuraCtRpc {
+        async fn ct_import(
+            &self,
+            request: ::tonic::Request<CtImportReq>,
+        ) -> ::core::result::Result<::tonic::Response<CtTaskId>, ::tonic::Status>;
+
         async fn ct_get_buy_blacklist(
             &self,
             request: ::tonic::Request<CtTaskId>,

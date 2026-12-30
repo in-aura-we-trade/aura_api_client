@@ -5,6 +5,7 @@ package aura_snipe_rpc;
 import "protos/common/types.proto";
 
 service AuraSnipeRpc {
+  rpc SnipeImport(types.SnipeImportReq) returns (types.SnipeTaskId);
   rpc SnipeNewCfgDef(types.CreateDefCfg) returns (types.SnipeTask);
   rpc SnipeDuplicateCfg(types.SnipeTaskId) returns (types.SnipeTaskId);
   rpc SnipeTurnOffAllTasks(types.TurnOffAll) returns (types.Done);

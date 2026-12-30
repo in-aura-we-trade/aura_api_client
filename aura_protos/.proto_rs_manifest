@@ -1,6 +1,7 @@
 protos/arb/aura_arb_rpc.proto
 protos/aura_ct_rpc.proto
 protos/aura_limit_orders_rpc.proto
+protos/aura_login_rpc.proto
 protos/aura_rpc.proto
 protos/aura_sender_types.proto
 protos/aura_snipe_rpc.proto

@@ -19,6 +19,7 @@ pub mod aura_utils_rpc {
     use crate::types::MakeWithdrawResp;
     use crate::types::OpenTaRequest;
     use crate::types::RemoveWallet;
+    use crate::types::RevokeSelfReq;
     use crate::types::TxnProcessorsStats;
     use crate::types::TxnProcsStatReq;
     use crate::types::UnwrapWsolRequest;
@@ -38,6 +39,11 @@ pub mod aura_utils_rpc {
             &self,
             request: ::tonic::Request<GetVersionReq>,
         ) -> ::core::result::Result<::tonic::Response<GetVersionResp>, ::tonic::Status>;
+
+        async fn revoke_self(
+            &self,
+            request: ::tonic::Request<RevokeSelfReq>,
+        ) -> ::core::result::Result<::tonic::Response<Done>, ::tonic::Status>;
 
         async fn change_api_key(
             &self,

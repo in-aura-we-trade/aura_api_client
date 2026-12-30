@@ -8,6 +8,7 @@ pub mod aura_snipe_rpc {
     use crate::types::GetCfgIds;
     use crate::types::Pubkeys;
     use crate::types::SnipeCfgIds;
+    use crate::types::SnipeImportReq;
     use crate::types::SnipeTask;
     use crate::types::SnipeTaskId;
     use crate::types::SnipeUpdate;
@@ -19,6 +20,11 @@ pub mod aura_snipe_rpc {
 
     #[proto_rpc(rpc_package = "aura_snipe_rpc", rpc_server = false, rpc_client = true, rpc_client_ctx = "UserCtxInterceptor")]
     pub trait AuraSnipeRpc {
+        async fn snipe_import(
+            &self,
+            request: ::tonic::Request<SnipeImportReq>,
+        ) -> ::core::result::Result<::tonic::Response<SnipeTaskId>, ::tonic::Status>;
+
         async fn snipe_new_cfg_def(
             &self,
             request: ::tonic::Request<CreateDefCfg>,

@@ -1,0 +1,31 @@
+//CODEGEN BELOW - DO NOT TOUCH ME
+syntax = "proto3";
+package aura_login_rpc;
+
+import "protos/solana.proto";
+
+message BeginLoginReq {
+  optional uint32 permissions = 1;
+}
+
+message LoginChallenge {
+  bytes id = 1;
+  bytes poll_secret = 2;
+  uint32 code = 3;
+  string telegram_url = 4;
+  uint32 expires_in_seconds = 5;
+}
+
+message LoginResult {
+  optional solana.Address session = 1;
+}
+
+message PollLoginReq {
+  bytes id = 1;
+  bytes poll_secret = 2;
+}
+
+service AuraLoginRpc {
+  rpc BeginLogin(.aura_login_rpc.BeginLoginReq) returns (.aura_login_rpc.LoginChallenge);
+  rpc PollLogin(.aura_login_rpc.PollLoginReq) returns (.aura_login_rpc.LoginResult);
+}

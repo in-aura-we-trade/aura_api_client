@@ -18,6 +18,7 @@ pub mod client_ext;
 mod client_ext_debug;
 pub mod consts;
 pub mod links;
+pub mod permissions;
 pub mod order_ext;
 pub mod slippage;
 mod swap_amount;

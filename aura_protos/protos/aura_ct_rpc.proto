@@ -5,6 +5,7 @@ package aura_ct_rpc;
 import "protos/common/types.proto";
 
 service AuraCtRpc {
+  rpc CtImport(types.CtImportReq) returns (types.CtTaskId);
   rpc CtGetBuyBlacklist(types.CtTaskId) returns (types.Pubkeys);
   rpc CtGetSellBlacklist(types.CtTaskId) returns (types.Pubkeys);
   rpc CtNewCfgDef(types.CreateDefCfg) returns (types.CtTask);
