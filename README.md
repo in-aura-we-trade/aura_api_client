@@ -36,7 +36,8 @@ The Aura API gives full control over the trading features behind the bot (and so
 - Snipe task controls for tracked mints, tracked devs, blacklists, limit orders, and buy/sell transaction processors.
 - Copy-trading configuration management: create, duplicate, enable, disable, delete, clear, inspect, and update copy-trade tasks.
 - Copy-trading controls for watched wallets, buy/sell blacklists, limit orders, and buy/sell transaction processors.
-- Wallet operations: add, remove, switch active wallet, withdraw, and rotate/change API keys.
+- Wallet operations include adding, removing and switching wallets and withdrawing funds. Wallet membership and withdrawals require root access.
+- Scoped API keys support self-revocation. With explicit Telegram approval for `permissions::MANAGE_KEYS` (512), use the utility client to list, issue, edit and revoke scoped connections. Issued keys cannot outlive the issuer, exceed its permissions or receive management. Only the Telegram bot can rotate the root key.
 - Nonce management for controlled execution flows.
 - Fine-grained DEX compute-unit configuration for faster and cheaper execution.
 - Transaction processor stats so clients can make routing and execution decisions with more context.

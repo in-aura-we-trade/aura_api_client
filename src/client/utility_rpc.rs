@@ -1,24 +1,28 @@
 //CODEGEN BELOW - DO NOT TOUCH ME
 pub mod aura_utils_rpc {
     use proto_rs::proto_rpc;
-    use crate::types::ApiKeyReq;
-    use crate::types::ApiKeyResp;
     use crate::types::ClaimCashbackRequest;
     use crate::types::CloseEmptyTokenAccountsRequest;
+    use crate::types::Connections;
+    use crate::types::CreateApiKeyReq;
     use crate::types::CreateNoncesReq;
     use crate::types::CreateNoncesResp;
+    use crate::types::CreatedApiKey;
     use crate::types::DexCu;
     use crate::types::DexCuResponse;
     use crate::types::DexCuStatsResponse;
     use crate::types::Done;
+    use crate::types::EditConnectionReq;
     use crate::types::GetDexCu;
     use crate::types::GetDexCuStats;
     use crate::types::GetVersionReq;
     use crate::types::GetVersionResp;
+    use crate::types::ListConnectionsReq;
     use crate::types::MakeWithdrawReq;
     use crate::types::MakeWithdrawResp;
     use crate::types::OpenTaRequest;
     use crate::types::RemoveWallet;
+    use crate::types::RevokeConnectionReq;
     use crate::types::RevokeSelfReq;
     use crate::types::TxnProcessorsStats;
     use crate::types::TxnProcsStatReq;
@@ -45,10 +49,25 @@ pub mod aura_utils_rpc {
             request: ::tonic::Request<RevokeSelfReq>,
         ) -> ::core::result::Result<::tonic::Response<Done>, ::tonic::Status>;
 
-        async fn change_api_key(
+        async fn list_connections(
             &self,
-            request: ::tonic::Request<ApiKeyReq>,
-        ) -> ::core::result::Result<::tonic::Response<ApiKeyResp>, ::tonic::Status>;
+            request: ::tonic::Request<ListConnectionsReq>,
+        ) -> ::core::result::Result<::tonic::Response<Connections>, ::tonic::Status>;
+
+        async fn edit_connection(
+            &self,
+            request: ::tonic::Request<EditConnectionReq>,
+        ) -> ::core::result::Result<::tonic::Response<Done>, ::tonic::Status>;
+
+        async fn revoke_connection(
+            &self,
+            request: ::tonic::Request<RevokeConnectionReq>,
+        ) -> ::core::result::Result<::tonic::Response<Done>, ::tonic::Status>;
+
+        async fn create_api_key(
+            &self,
+            request: ::tonic::Request<CreateApiKeyReq>,
+        ) -> ::core::result::Result<::tonic::Response<CreatedApiKey>, ::tonic::Status>;
 
         async fn txn_procs_stat(
             &self,

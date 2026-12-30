@@ -36,16 +36,6 @@ pub mod types {
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
     #[proto_message]
-    pub struct ApiKeyReq {
-        pub key: Address,
-    }
-
-    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
-    #[proto_message]
-    pub struct ApiKeyResp;
-
-    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
-    #[proto_message]
     pub struct ApiLimitOrder {
         pub state: OrderState,
         pub order: RawOrder,
@@ -250,6 +240,30 @@ pub mod types {
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
     #[proto_message]
+    pub struct ConnectionInfo {
+        pub id: Address,
+        pub label: ::proto_rs::alloc::string::String,
+        pub permissions: u32,
+        pub expires_at: i64,
+        pub editable_permissions: u32,
+        pub can_revoke: bool,
+        pub current: bool,
+        pub delegated: bool,
+    }
+
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[proto_message]
+    pub struct Connections {
+        pub entries: ::proto_rs::alloc::vec::Vec<ConnectionInfo>,
+        pub page: u32,
+        pub pages: u32,
+        pub total: u32,
+        pub grantable: u32,
+        pub expires_at: i64,
+    }
+
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[proto_message]
     pub enum CopyTradeBuyMode {
         BuyOnlyLimits,
         BuyFixed,
@@ -276,6 +290,12 @@ pub mod types {
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
     #[proto_message]
+    pub struct CreateApiKeyReq {
+        pub permissions: u32,
+    }
+
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[proto_message]
     pub struct CreateDefCfg;
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -295,6 +315,12 @@ pub mod types {
     #[proto_message]
     pub struct CreateReferralNicknameReq {
         pub nickname: ::proto_rs::alloc::string::String,
+    }
+
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[proto_message]
+    pub struct CreatedApiKey {
+        pub key: Address,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -958,6 +984,14 @@ pub mod types {
     #[proto_message]
     pub struct Done;
 
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[proto_message]
+    pub struct EditConnectionReq {
+        pub id: Address,
+        pub expected: u32,
+        pub permissions: u32,
+    }
+
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize, Copy, PartialEq, Eq)]
     #[proto_message]
     pub enum FeeMode {
@@ -1106,6 +1140,13 @@ pub mod types {
         pub token_raw: u64,
         pub pc_v: u64,
         pub token_v: u64,
+    }
+
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[proto_message]
+    pub struct ListConnectionsReq {
+        pub page: u32,
+        pub id: ::core::option::Option<Address>,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -1432,6 +1473,12 @@ pub mod types {
     pub struct RestoreWalletMarketsResult {
         pub attempted_mints: u32,
         pub restored_markets: u32,
+    }
+
+    #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+    #[proto_message]
+    pub struct RevokeConnectionReq {
+        pub id: Address,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]

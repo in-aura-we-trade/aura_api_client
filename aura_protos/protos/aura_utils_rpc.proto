@@ -9,7 +9,10 @@ import "protos/solana.proto";
 service AuraUtilsRpc {
   rpc GetVersion(types.GetVersionReq) returns (types.GetVersionResp);
   rpc RevokeSelf(types.RevokeSelfReq) returns (types.Done);
-  rpc ChangeApiKey(types.ApiKeyReq) returns (types.ApiKeyResp);
+  rpc ListConnections(types.ListConnectionsReq) returns (types.Connections);
+  rpc EditConnection(types.EditConnectionReq) returns (types.Done);
+  rpc RevokeConnection(types.RevokeConnectionReq) returns (types.Done);
+  rpc CreateApiKey(types.CreateApiKeyReq) returns (types.CreatedApiKey);
   rpc TxnProcsStat(types.TxnProcsStatReq) returns (types.TxnProcessorsStats);
   rpc SwitchWallet(solana.Address) returns (types.Done);
   rpc RemoveWallet(types.RemoveWallet) returns (types.Done);

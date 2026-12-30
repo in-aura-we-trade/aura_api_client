@@ -11,9 +11,12 @@ use super::login_rpc::aura_login_rpc::{
     BeginLoginReq, LoginChallenge, PollLoginReq, aura_login_rpc_client::AuraLoginRpcClient,
 };
 use super::snipe_rpc::aura_snipe_rpc::aura_snipe_rpc_client::AuraSnipeRpcClient;
-use super::types::{CtImportReq, CtTaskId, RevokeSelfReq, SnipeImportReq, SnipeTaskId};
+use super::types::{
+    Connections, CreateApiKeyReq, CtImportReq, CtTaskId, EditConnectionReq, ListConnectionsReq,
+    RevokeConnectionReq, RevokeSelfReq, SnipeImportReq, SnipeTaskId,
+};
 use super::utility_rpc::aura_utils_rpc::aura_utils_rpc_client::AuraUtilsRpcClient;
-use crate::{UserCtxInterceptor, permissions::ALL};
+use crate::{UserCtxInterceptor, permissions::SUPPORTED};
 
 #[derive(Clone)]
 struct LoginAuth(AsciiMetadataValue);
@@ -25,7 +28,7 @@ impl Interceptor for LoginAuth {
     }
 }
 
-/// An API key issued by Telegram or PollLogin. Intentionally has no Debug or Display.
+/// A scoped key issued through Telegram, login or delegation. Intentionally has no Debug or Display.
 #[derive(Clone)]
 pub struct ScopedKey(AsciiMetadataValue);
 
@@ -98,7 +101,7 @@ impl PartnerClient {
     /// URL and expiration with the browser that initiated this connection.
     /// Format the numeric code with six decimal digits, including leading zeros.
     pub async fn begin(&self, permissions: u32) -> Result<LoginChallenge, Status> {
-        if permissions == 0 || permissions & !ALL != 0 {
+        if permissions == 0 || permissions & !SUPPORTED != 0 {
             return Err(Status::invalid_argument("Unsupported permissions"));
         }
         AuraLoginRpcClient::with_interceptor(self.channel.clone(), self.login.clone())
@@ -120,6 +123,55 @@ impl PartnerClient {
             .await?
             .into_inner();
         result.session.map(ScopedKey::from_address).transpose()
+    }
+
+    /// Requires MANAGE_KEYS. Page numbers start at zero.
+    pub async fn list_connections(
+        &self,
+        manager: &ScopedKey,
+        request: ListConnectionsReq,
+    ) -> Result<Connections, Status> {
+        AuraUtilsRpcClient::<_, KeyCtx>::new(self.channel.clone())
+            .list_connections(manager.clone(), request)
+            .await
+            .map(tonic::Response::into_inner)
+    }
+
+    /// The returned secret is available only once. Its expiry is the manager's.
+    pub async fn create_api_key(
+        &self,
+        manager: &ScopedKey,
+        permissions: u32,
+    ) -> Result<ScopedKey, Status> {
+        let issued = AuraUtilsRpcClient::<_, KeyCtx>::new(self.channel.clone())
+            .create_api_key(manager.clone(), CreateApiKeyReq { permissions })
+            .await?
+            .into_inner();
+        ScopedKey::from_address(issued.key)
+    }
+
+    /// Pass the last observed permission mask as the expected value.
+    pub async fn edit_connection(
+        &self,
+        manager: &ScopedKey,
+        request: EditConnectionReq,
+    ) -> Result<(), Status> {
+        AuraUtilsRpcClient::<_, KeyCtx>::new(self.channel.clone())
+            .edit_connection(manager.clone(), request)
+            .await?;
+        Ok(())
+    }
+
+    /// Revoke another eligible connection by its public ID.
+    pub async fn revoke_connection(
+        &self,
+        manager: &ScopedKey,
+        id: solana_address::Address,
+    ) -> Result<(), Status> {
+        AuraUtilsRpcClient::<_, KeyCtx>::new(self.channel.clone())
+            .revoke_connection(manager.clone(), RevokeConnectionReq { id })
+            .await?;
+        Ok(())
     }
 
     /// Disconnect this API key. The server confirms deletion before returning.

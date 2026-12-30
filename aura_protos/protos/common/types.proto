@@ -234,12 +234,6 @@ message ActivationTime {
   uint64 field_0 = 1;
 }
 
-message ApiKeyReq {
-  solana.Address key = 1;
-}
-
-message ApiKeyResp {}
-
 message ApiOrders {
   repeated LimitOrder orders = 1;
 }
@@ -341,6 +335,30 @@ message ConfirmState {
   uint32 default_cu = 9;
 }
 
+message ConnectionInfo {
+  solana.Address id = 1;
+  string label = 2;
+  uint32 permissions = 3;
+  int64 expires_at = 4;
+  uint32 editable_permissions = 5;
+  bool can_revoke = 6;
+  bool current = 7;
+  bool delegated = 8;
+}
+
+message Connections {
+  repeated ConnectionInfo entries = 1;
+  uint32 page = 2;
+  uint32 pages = 3;
+  uint32 total = 4;
+  uint32 grantable = 5;
+  int64 expires_at = 6;
+}
+
+message CreateApiKeyReq {
+  uint32 permissions = 1;
+}
+
 message CreateDefCfg {}
 
 message CreateNoncesReq {
@@ -354,6 +372,10 @@ message CreateNoncesResp {
 
 message CreateReferralNicknameReq {
   string nickname = 1;
+}
+
+message CreatedApiKey {
+  solana.Address key = 1;
 }
 
 message CtCfgIdProto {
@@ -563,6 +585,12 @@ message DexCuStatsResponse {
 
 message Done {}
 
+message EditConnectionReq {
+  solana.Address id = 1;
+  uint32 expected = 2;
+  uint32 permissions = 3;
+}
+
 message FetchFullWalletsInfo {
   solana.Address active = 1;
   WalletBalances balances = 2;
@@ -637,6 +665,11 @@ message LiqState {
   uint64 token_raw = 2;
   uint64 pc_v = 3;
   uint64 token_v = 4;
+}
+
+message ListConnectionsReq {
+  uint32 page = 1;
+  optional solana.Address id = 2;
 }
 
 message LruAddressuint3232 {
@@ -780,6 +813,10 @@ message RestoreWalletMarketsReq {}
 message RestoreWalletMarketsResult {
   uint32 attempted_mints = 1;
   uint32 restored_markets = 2;
+}
+
+message RevokeConnectionReq {
+  solana.Address id = 1;
 }
 
 message RevokeSelfReq {}
