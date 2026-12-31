@@ -6,6 +6,7 @@ import "protos/solana.proto";
 
 message BeginLoginReq {
   optional uint32 permissions = 1;
+  optional uint64 referrer_id = 2;
 }
 
 message LoginChallenge {

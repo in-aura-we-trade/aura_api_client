@@ -101,12 +101,23 @@ impl PartnerClient {
     /// URL and expiration with the browser that initiated this connection.
     /// Format the numeric code with six decimal digits, including leading zeros.
     pub async fn begin(&self, permissions: u32) -> Result<LoginChallenge, Status> {
+        self.begin_with_referrer(permissions, None).await
+    }
+
+    /// Supply the referrer's Telegram user ID when starting the connection.
+    /// Only a first registration can be attributed. Keep the poll secret private.
+    pub async fn begin_with_referrer(
+        &self,
+        permissions: u32,
+        referrer_id: Option<u64>,
+    ) -> Result<LoginChallenge, Status> {
         if permissions == 0 || permissions & !SUPPORTED != 0 {
             return Err(Status::invalid_argument("Unsupported permissions"));
         }
         AuraLoginRpcClient::with_interceptor(self.channel.clone(), self.login.clone())
             .begin_login(BeginLoginReq {
                 permissions: Some(permissions),
+                referrer_id,
             })
             .await
             .map(tonic::Response::into_inner)
@@ -208,6 +219,18 @@ impl PartnerClient {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn referral_is_an_optional_numeric_field_after_permissions() {
+        use proto_rs::ProtoEncode;
+        let mut request = BeginLoginReq {
+            permissions: Some(1),
+            referrer_id: None,
+        };
+        assert_eq!(request.encode_to_vec(), [8, 1]);
+        request.referrer_id = Some(150);
+        assert_eq!(request.encode_to_vec(), [8, 1, 16, 150, 1]);
+    }
 
     #[test]
     fn imports_use_only_the_scoped_key_and_login_uses_only_the_site_credential() {

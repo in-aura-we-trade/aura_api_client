@@ -801,6 +801,7 @@ message ReferralInfo {
 message RegisterUserReq {
   solana.Keypair keypair = 1;
   optional string referral = 2;
+  optional uint64 referrer_id = 3;
 }
 
 message RemoveWallet {

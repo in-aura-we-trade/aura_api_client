@@ -1455,6 +1455,7 @@ pub mod types {
     pub struct RegisterUserReq {
         pub keypair: Keypair,
         pub referral: ::core::option::Option<::std::string::String>,
+        pub referrer_id: ::core::option::Option<u64>,
     }
 
     #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]

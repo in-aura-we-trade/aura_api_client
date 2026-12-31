@@ -20,6 +20,7 @@ pub mod aura_login_rpc {
     #[proto_message]
     pub struct BeginLoginReq {
         pub permissions: ::core::option::Option<u32>,
+        pub referrer_id: ::core::option::Option<u64>,
     }
 
     #[proto_message]
