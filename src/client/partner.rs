@@ -7,6 +7,7 @@ use tonic::transport::Channel;
 use tonic::{Request, Status};
 
 use super::ct_rpc::aura_ct_rpc::aura_ct_rpc_client::AuraCtRpcClient;
+pub use super::login_rpc::aura_login_rpc::ReferrerId;
 use super::login_rpc::aura_login_rpc::{
     BeginLoginReq, LoginChallenge, PollLoginReq, aura_login_rpc_client::AuraLoginRpcClient,
 };
@@ -104,12 +105,12 @@ impl PartnerClient {
         self.begin_with_referrer(permissions, None).await
     }
 
-    /// Supply the referrer's Telegram user ID when starting the connection.
+    /// Supply the referrer's Telegram user ID or case-sensitive referral nickname.
     /// Only a first registration can be attributed. Keep the poll secret private.
     pub async fn begin_with_referrer(
         &self,
         permissions: u32,
-        referrer_id: Option<u64>,
+        referrer_id: Option<ReferrerId>,
     ) -> Result<LoginChallenge, Status> {
         if permissions == 0 || permissions & !SUPPORTED != 0 {
             return Err(Status::invalid_argument("Unsupported permissions"));
@@ -221,15 +222,17 @@ mod tests {
     use super::*;
 
     #[test]
-    fn referral_is_an_optional_numeric_field_after_permissions() {
+    fn login_accepts_an_optional_id_or_nickname() {
         use proto_rs::ProtoEncode;
         let mut request = BeginLoginReq {
             permissions: Some(1),
             referrer_id: None,
         };
         assert_eq!(request.encode_to_vec(), [8, 1]);
-        request.referrer_id = Some(150);
-        assert_eq!(request.encode_to_vec(), [8, 1, 16, 150, 1]);
+        request.referrer_id = Some(ReferrerId::Id(150));
+        assert_eq!(request.encode_to_vec(), [8, 1, 26, 3, 8, 150, 1]);
+        request.referrer_id = Some(ReferrerId::Nickname("Bob".into()));
+        assert_eq!(request.encode_to_vec(), [8, 1, 26, 5, 18, 3, b'B', b'o', b'b']);
     }
 
     #[test]

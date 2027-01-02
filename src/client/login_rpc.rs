@@ -20,7 +20,8 @@ pub mod aura_login_rpc {
     #[proto_message]
     pub struct BeginLoginReq {
         pub permissions: ::core::option::Option<u32>,
-        pub referrer_id: ::core::option::Option<u64>,
+        #[proto(tag = 3)]
+        pub referrer_id: ::core::option::Option<ReferrerId>,
     }
 
     #[proto_message]
@@ -41,6 +42,17 @@ pub mod aura_login_rpc {
     pub struct PollLoginReq {
         pub id: [u8; 24],
         pub poll_secret: [u8; 32],
+    }
+
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[proto_message]
+    pub enum ReferrerId {
+        Id(
+            u64,
+        ),
+        Nickname(
+            ::proto_rs::alloc::string::String,
+        ),
     }
 
 }
